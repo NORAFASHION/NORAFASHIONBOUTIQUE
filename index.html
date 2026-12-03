@@ -514,7 +514,7 @@ details.guide summary { cursor: pointer; font-size: 12px; letter-spacing: .16em;
   var PRODUCTS = [
     { id: 'ada-dress',       name: 'Ada Dress',       price: 255000, colors: ['Blanco marfil', 'Amarillo', 'Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'ada-0', pics: ['ada-b1', 'ada-b2'], best: true },
     { id: 'set-mely',        name: 'Set Mely',        price: 320000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'mely-0', pics: ['mely-1', 'mely-2'], best: true },
-    { id: 'ada-dress-negro', name: 'Ada Dress Negro', bf: 20, price: 255000, colors: ['Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'neg-0', pics: ['neg-4', 'neg-3', 'neg-5'], best: false },
+    { id: 'ada-dress-negro', name: 'Ada Dress Negro', price: 265000, colors: ['Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'neg-0', pics: ['neg-4', 'neg-3', 'neg-5'], best: false },
     { id: 'blusa-ada',       name: 'Blusa Ada',       price: 175000, bf: 20, options: [{ name: 'Solo blusa', price: 175000 }, { name: 'Blusa + pantalón', price: 275000 }], colors: ['Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'blusa-ada-0', pics: ['blusa-ada-1', 'blusa-ada-2', 'blusa-ada-3', 'blusa-ada-4'], best: true },
     { id: 'vestido-rosetta', name: 'Vestido Rosetta', price: 240000, colors: ['Rosado', 'Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'rosetta-0', pics: ['rosetta-1', 'rosetta-3'], best: false },
     { id: 'vestido-rosetta-butter', name: 'Vestido Rosetta Butter', price: 240000, colors: ['Amarillo'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'butter-0', pics: ['rosetta-2'], best: false },
@@ -523,11 +523,11 @@ details.guide summary { cursor: pointer; font-size: 12px; letter-spacing: .16em;
     { id: 'set-cherie-pants', name: 'Set Cherie Pants', price: 250000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'cheriep-0', pics: ['cheriep-1'], best: false },
     { id: 'dress-dior-pink', name: 'Dress Dior Pink', price: 259000, colors: ['Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'dior-0', pics: ['dior-1', 'dior-2', 'dior-3'], best: false },
     { id: 'dress-dior',      name: 'Dress Dior',      price: 259000, colors: ['Negro', 'Blanco marfil', 'Amarillo'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'diorn-0', pics: ['diorn-1', 'diorn-2'], best: false },
-    { id: 'dress-chanell',   name: 'Dress Chanell',   price: 269000, colors: ['Rojo'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'chanell-0', pics: ['chanell-1', 'chanell-2'], best: false },
+    { id: 'dress-chanell',   name: 'Dress Chanell',   price: 260000, colors: ['Rojo', 'Rosado', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'chanell-0', pics: ['chanell-1', 'chanell-2'], best: false },
     { id: 'set-kylie',       name: 'Set Kylie',       price: 270000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, pics: ['kylie-0', 'kylie-1'], best: false },
     { id: 'dress-cerezo',    name: 'Dress Cerezo',    price: 250000, colors: ['Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'cerezo-0', pics: ['cerezo-1', 'cerezo-2'], best: false },
-    { id: 'vestido-aurora',  name: 'Vestido Aurora',  price: 250000, colors: ['Blanco puro', 'Negro', 'Rojo'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'aurora-0', pics: ['aurora-1', 'aurora-2'], best: false },
-    { id: 'dress-liz',       name: 'Dress Liz',       price: 250000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'liz-0', pics: ['liz-1', 'liz-2', 'liz-3'], best: false }
+    { id: 'vestido-aurora',  name: 'Vestido Aurora',  price: 235000, colors: ['Blanco puro', 'Negro', 'Rojo', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'aurora-0', pics: ['aurora-1', 'aurora-2'], best: false },
+    { id: 'dress-liz',       name: 'Dress Liz',       price: 250000, colors: ['Blanco marfil', 'Rosado', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'liz-0', pics: ['liz-1', 'liz-2', 'liz-3'], best: false }
   ];
   /* Nueva colección: todas las prendas cargadas */
   /* Primero los Dior, luego las demás nuevas; los Best Sellers van al final */
@@ -939,14 +939,15 @@ details.guide summary { cursor: pointer; font-size: 12px; letter-spacing: .16em;
     var f = state.form, sub = subtotal(), sh = shippingInfo(sub, f.country, SHIPPING_EXAMPLE);
     var lines = state.cart.map(function (l) { var p = byId(l.pid); return '- ' + l.qty + ' × ' + p.name + ' (' + (l.opt ? l.opt + ', ' : '') + l.color + ', talla ' + sizeTxt(l.size) + ')' + (bfApplies(p, l.color) ? ' [Black Friday -' + bfPct(p) + '%, sin cambio]' : '') + ': ' + money(unitPrice(p, l.size, l.opt, l.color) * l.qty); });
     var total = sh.cost === null ? money(sub) + ' + envío por cotizar' : money(sub + sh.cost);
-    return 'Hola Nora Boutique, quiero continuar con mi pedido ' + state.orderNo + '.\n\nProductos:\n' + lines.join('\n') +
+    return 'Hola hermosa, ¡muchísimas gracias por tu compra! 🤍\n\nPedido ' + state.orderNo + '\n\nProductos:\n' + lines.join('\n') +
       '\n\nSubtotal: ' + money(sub) + '\nEnvío: ' + sh.label + '\nTotal: ' + total +
       '\n\nDATOS DE ENVÍO' +
       '\nNombre: ' + f.name + '\nCédula: ' + f.doc + '\nWhatsApp: ' + f.wa + (f.email ? '\nCorreo: ' + f.email : '') +
       '\nPaís: ' + (f.country === 'Colombia' ? 'Colombia' : f.countryOther) +
       '\n' + (f.country === 'Colombia' ? 'Departamento: ' + f.dept : 'Estado/Provincia: ' + f.region) +
       '\nCiudad: ' + f.city + '\nBarrio: ' + f.hood + '\nDirección: ' + f.address + (f.notes ? '\nIndicaciones: ' + f.notes : '') +
-      '\n\nTe envío el comprobante de pago por este chat.';
+      '\n\nTiempo de despacho o preparación: 2 a 4 días hábiles, contados desde la confirmación del pago completo. El tiempo de envío depende de la transportadora y del destino, y se suma al de despacho.' +
+      '\n\nPuedes adjuntar tu comprobante de pago por este chat. ✨';
   }
   function updateCheckout() {
     var sum = document.getElementById('co-sum'); if (!sum) return;
