@@ -494,7 +494,7 @@ details.guide summary { cursor: pointer; font-size: 12px; letter-spacing: .16em;
 /* ---------- Esquinas redondeadas ---------- */
 .card-media { position: relative; }
 .card-photo, .card-alt { border-radius: 16px; overflow: hidden; }
-.gallery-box, .gallery { border-radius: 18px; overflow: hidden; }
+.gallery-box { border-radius: 18px; overflow: hidden; } .gallery { border-radius: 18px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
 .btn { border-radius: 999px; }
 .opt { border-radius: 12px; }
 .field input, .field select { border-radius: 12px; }
@@ -612,6 +612,64 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
 .cinta2 + .section { padding-top: 56px !important; }
 @media (max-width: 599px) { .cinta2 { margin-top: 40px; } .cinta2-g span { padding: 11px 16px; font-size: 9.5px; letter-spacing: .14em; } }
 @media (prefers-reduced-motion: reduce) { .cinta2-pista { animation: none; } }
+
+/* Talla niña (pre orden) */
+.kids-label { display: block; margin-top: 18px; }
+.kids-label em, .kids-em { font-style: normal; color: var(--vino); letter-spacing: .12em; }
+
+/* Opción niña: aparte, se abre al tocar */
+.kids { margin-top: 16px; }
+.kids summary, .kids-sum { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; font: italic 400 14px/1.4 var(--cuerpo); color: var(--vino); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.kids summary::-webkit-details-marker { display: none; }
+.kids summary::before, .kids-sum::before { content: "✦"; font-style: normal; font-size: 11px; text-decoration: none; }
+.kids-in { margin-top: 12px; animation: kidsIn .35s ease; }
+.kids-in .opt-label { display: block; margin-bottom: 10px; }
+@keyframes kidsIn { from { opacity: 0; transform: translateY(-6px); } }
+/* Relleno del botón: en celular se queda lleno un momento después de añadir */
+.btn[data-act="add"], .btn.qs-add { transition: background-size .6s cubic-bezier(.6,0,.2,1), color .3s ease; }
+.btn[data-act="add"].done, .btn.qs-add.done { background-size: 100% 100%; color: #fff; }
+@media (hover: none) { .btn[data-act="add"]:active, .btn.qs-add:active { background-size: 0% 100%; color: var(--vino); } .btn[data-act="add"].done, .btn.qs-add.done { background-size: 100% 100%; color: #fff; } }
+.kids .qs-g { margin-top: 12px; }
+
+/* Envío gratis: versión elegante (sin caja rosada) */
+.ship, .panel .ship { background: transparent; border: 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); border-radius: 0; padding: 20px 4px 18px; gap: 14px; text-align: center; }
+.ship p { font: 500 11px/1.7 var(--cuerpo); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta); }
+.ship p em, .added-s em { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: 21px; letter-spacing: .01em; text-transform: none; color: var(--vino); padding: 0 2px; }
+.ship .track, .panel .ship .track, .ship.free .track { height: 1px; background: var(--linea); border-radius: 0; overflow: visible; margin: 2px 6px; }
+.ship .track i, .ship.free .track i { position: relative; height: 1px; background: var(--vino); border-radius: 0; transition: width .8s cubic-bezier(.6,0,.2,1); }
+.ship .track i::after { content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%2387002D' d='M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ship small, .ship.free small { font-size: 11.5px; font-style: italic; line-height: 1.5; color: var(--tinta-suave); }
+.ship.free { background: transparent; border-color: var(--linea); }
+.ship.free p { color: var(--tinta); }
+.added, .added.free { background: transparent; border: 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); border-radius: 0; text-align: center; padding: 16px 4px; }
+.added-t, .added.free .added-t { font: 500 11px/1.6 var(--cuerpo); letter-spacing: .2em; text-transform: uppercase; color: var(--vino); }
+.added-s, .added.free .added-s { font-size: 13px; color: var(--tinta); }
+
+/* Envío gratis: encuadrado con sombra suave */
+.ship, .panel .ship, .ship.free, .added, .added.free { background: #fff; border: 1px solid rgba(135, 0, 45, .12); border-radius: 18px; box-shadow: 0 10px 28px -12px rgba(135, 0, 45, .22), 0 2px 6px rgba(135, 0, 45, .05); padding: 20px 18px 18px; }
+.added, .added.free { padding: 16px 18px; }
+
+/* Envío: precio discreto, "gratis" protagonista, paquetico al final */
+.ship p b, .added-s b { font-weight: 600; color: var(--vino); letter-spacing: .06em; }
+.ship .track, .panel .ship .track, .ship.free .track { position: relative; margin: 6px 34px 6px 6px; }
+.ship .track::after { content: ""; position: absolute; right: -32px; top: 50%; width: 22px; height: 22px; transform: translateY(-55%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2387002D' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z'/%3E%3Cpath d='M3 7.5 12 12l9-4.5M12 12v9'/%3E%3Cpath d='m7.5 5.2 9 4.6v3.4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ship.free .track::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23F6E3E8' stroke='%2387002D' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z'/%3E%3Cpath d='M3 7.5 12 12l9-4.5M12 12v9'/%3E%3Cpath d='m7.5 5.2 9 4.6v3.4'/%3E%3C/svg%3E"); animation: paquete 1.6s ease-in-out infinite; }
+@keyframes paquete { 0%, 100% { transform: translateY(-55%) rotate(0); } 25% { transform: translateY(-75%) rotate(-6deg); } 50% { transform: translateY(-55%) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .ship.free .track::after { animation: none; } }
+.ship, .panel .ship, .ship.free, .added, .added.free { text-align: left; }
+.ship .track, .panel .ship .track, .ship.free .track { margin-left: 0; }
+
+/* Envío: tonos y sombreado originales (rosado; vinotinto cuando es gratis) */
+.ship, .panel .ship, .added { background: rgba(231, 197, 204, .5); border: 1px solid var(--rosa); box-shadow: none; }
+.ship .track, .panel .ship .track { background: #fff; height: 2px; }
+.ship .track i { height: 2px; }
+.ship.free, .added.free { background: var(--vino); border-color: var(--vino); box-shadow: none; }
+.ship.free p, .ship.free p em, .ship.free p b, .added.free .added-t, .added.free .added-s, .added.free .added-s em, .added.free .added-s b { color: #fff; }
+.ship.free small { color: rgba(255, 255, 255, .85); }
+.ship.free .track { background: rgba(255, 255, 255, .3); height: 2px; }
+.ship.free .track i { background: #fff; height: 2px; }
+.ship.free .track i::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23FFFFFF' d='M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z'/%3E%3C/svg%3E"); }
+.ship.free .track::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z'/%3E%3Cpath d='M3 7.5 12 12l9-4.5M12 12v9'/%3E%3Cpath d='m7.5 5.2 9 4.6v3.4'/%3E%3C/svg%3E"); }
 </style>
 <div id="cargando" aria-hidden="true"><div><div class="cg"><i></i><svg viewBox="0 0 100 100"><path d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z"/></svg></div><p>Cargando</p></div></div>
 <div class="cinta" role="region" aria-label="Envío gratis en compras superiores a $500.000 en web"><div class="cinta-pista"><div class="cinta-grupo"><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span></div><div class="cinta-grupo" aria-hidden="true"><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span><span>Envío gratis en compras superiores a $500.000 en web 🚚</span></div></div></div>
@@ -657,13 +715,13 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
 
   /* ---------- Datos de ejemplo (reemplazar por el catálogo real) ---------- */
   var PRODUCTS = [
-    { id: 'ada-dress',       name: 'Ada Dress',       price: 255000, colors: ['Blanco marfil', 'Amarillo', 'Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'ada-0', pics: ['ada-b1', 'ada-b2'], best: true },
-    { id: 'set-mely',        name: 'Set Mely',        price: 320000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'mely-0', pics: ['mely-1', 'mely-2'], best: true },
-    { id: 'ada-dress-negro', name: 'Ada Dress Negro', price: 265000, colors: ['Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'neg-0', pics: ['neg-4', 'neg-3', 'neg-5'], best: false },
+    { id: 'ada-dress',       name: 'Ada Dress',       price: 255000, colors: ['Blanco marfil', 'Amarillo', 'Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'ada-0', pics: ['ada-b1', 'ada-b2'], best: true },
+    { id: 'set-mely',        name: 'Set Mely',        price: 320000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'mely-0', pics: ['mely-1', 'mely-2'], best: true },
+    { id: 'ada-dress-negro', name: 'Ada Dress Negro', price: 265000, colors: ['Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'neg-0', pics: ['neg-4', 'neg-3', 'neg-5'], best: false },
     { id: 'blusa-ada',       name: 'Blusa Ada',       price: 175000, bf: 20, options: [{ name: 'Solo blusa', price: 175000 }, { name: 'Blusa + pantalón', price: 275000 }], colors: ['Negro'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'blusa-ada-0', pics: ['blusa-ada-1', 'blusa-ada-2', 'blusa-ada-3', 'blusa-ada-4'], best: true },
-    { id: 'vestido-rosetta', name: 'Vestido Rosetta', price: 240000, colors: ['Rosado', 'Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'rosetta-0', pics: ['rosetta-1', 'rosetta-3'], best: false },
-    { id: 'vestido-rosetta-butter', name: 'Vestido Rosetta Butter', price: 240000, colors: ['Amarillo'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'butter-0', pics: ['rosetta-2'], best: false },
-    { id: 'set-mely-pink',   name: 'Set Mely Pink',   price: 320000, colors: ['Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'melyp-0', pics: ['melyp-1', 'melyp-2', 'melyp-3'], best: true },
+    { id: 'vestido-rosetta', name: 'Vestido Rosetta', price: 240000, colors: ['Rosado', 'Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'rosetta-0', pics: ['rosetta-1', 'rosetta-3'], best: false },
+    { id: 'vestido-rosetta-butter', name: 'Vestido Rosetta Butter', price: 240000, colors: ['Amarillo'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'butter-0', pics: ['rosetta-2'], best: false },
+    { id: 'set-mely-pink',   name: 'Set Mely Pink',   price: 320000, colors: ['Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'melyp-0', pics: ['melyp-1', 'melyp-2', 'melyp-3'], best: true },
     { id: 'set-cherie',      name: 'Set Cherie',      price: 225000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'cherie-0', pics: ['cherie-1', 'cherie-2', 'cherie-3', 'cherie-4', 'cherie-5'], best: false },
     { id: 'set-cherie-pants', name: 'Set Cherie Pants', price: 250000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'cheriep-0', pics: ['cheriep-1'], best: false },
     { id: 'dress-dior-pink', name: 'Dress Dior Pink', price: 259000, colors: ['Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'dior-0', pics: ['dior-1', 'dior-2', 'dior-3'], best: false },
@@ -671,8 +729,8 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
     { id: 'dress-chanell',   name: 'Dress Chanell',   price: 260000, colors: ['Rojo', 'Rosado', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'chanell-0', pics: ['chanell-1', 'chanell-2'], best: false },
     { id: 'set-kylie',       name: 'Set Kylie',       price: 270000, colors: ['Blanco marfil'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, pics: ['kylie-0', 'kylie-1'], best: false },
     { id: 'dress-cerezo',    name: 'Dress Cerezo',    price: 250000, colors: ['Rosado'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'cerezo-0', pics: ['cerezo-1', 'cerezo-2'], best: false },
-    { id: 'vestido-aurora',  name: 'Vestido Aurora',  price: 235000, colors: ['Blanco puro', 'Negro', 'Rojo', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'aurora-0', pics: ['aurora-1', 'aurora-2'], best: false },
-    { id: 'dress-liz',       name: 'Dress Liz',       price: 250000, colors: ['Blanco marfil', 'Rosado', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], tint: 0, cover: 'liz-0', pics: ['liz-1', 'liz-2', 'liz-3'], best: false }
+    { id: 'vestido-aurora',  name: 'Vestido Aurora',  price: 235000, colors: ['Blanco puro', 'Negro', 'Rojo', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'aurora-0', pics: ['aurora-1', 'aurora-2'], best: false },
+    { id: 'dress-liz',       name: 'Dress Liz',       price: 250000, colors: ['Blanco marfil', 'Rosado', 'Amarillo pastel'], sizes: ['XS', 'S', 'M', 'L', 'XL'], kids: ['2', '4', '6', '8', '10', '12'], tint: 0, cover: 'liz-0', pics: ['liz-1', 'liz-2', 'liz-3'], best: false }
   ];
   /* Nueva colección: todas las prendas cargadas */
   /* Primero los Dior, luego las demás nuevas; los Best Sellers van al final */
@@ -702,11 +760,11 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
   }
   function progressInfo(subtotal) {
     var pct = Math.max(0, Math.min(100, subtotal / FREE_FROM * 100));
-    if (subtotal <= 0) return { pct: 0, free: false, text: 'Envío nacional gratis en compras superiores a ' + money(FREE_FROM) };
-    if (isFree(subtotal)) return { pct: 100, free: true, text: '¡Tu envío nacional es gratis!' };
+    if (subtotal <= 0) return { pct: 0, free: false, text: 'Envío nacional <em>gratis</em> desde <b>' + money(FREE_FROM) + '</b>' };
+    if (isFree(subtotal)) return { pct: 100, free: true, text: 'Tu envío <em>va por nuestra cuenta</em>' };
     var rem = FREE_FROM - subtotal;
-    if (rem === 0) return { pct: 99, free: false, text: 'Agrega un poco más y el envío nacional es gratis' };
-    return { pct: pct, free: false, text: 'Te faltan ' + money(rem) + ' para el envío gratis' };
+    if (rem === 0) return { pct: 99, free: false, text: 'Estás a un detalle de tu <em>envío gratis</em>' };
+    return { pct: pct, free: false, text: 'Estás a solo <b>' + money(rem) + '</b> de tu <em>envío gratis</em>' };
   }
   // </logic>
 
@@ -758,7 +816,10 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
   function optTxt(l) { return l.opt ? l.opt + ' · ' : ''; }
   /* Todas las tallas XL son pre orden */
   var PREORDER = { XL: true };
-  function sizeTxt(sz) { return sz + (PREORDER[sz] ? ' (pre orden)' : ''); }
+  function isKid(sz) { return /^Niña /.test(sz || ''); }
+  function isPre(sz) { return !!PREORDER[sz] || isKid(sz); }
+  function preMsg(sz) { return isKid(sz) ? 'La talla niña es pre orden: la confeccionamos después de confirmar tu pago.' : 'La talla XL es pre orden: se confecciona después de confirmar tu pago.'; }
+  function sizeTxt(sz) { return sz + (isPre(sz) ? ' (pre orden)' : ''); }
   function picCls(p, i) {
     if (i === undefined && p.cover) return 'ph has-pic pic-' + p.cover;   /* foto de portada: solo en tarjetas y miniaturas */
     return p.pics ? 'ph has-pic pic-' + p.pics[i || 0] : 'ph t' + p.tint;
@@ -1006,7 +1067,10 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
         }).join('') + '</div></div>' +
         '<div><span class="opt-label">Talla</span><div class="opts sizes" id="opts-size">' + p.sizes.map(function (s) {
           return '<button class="opt" type="button" data-act="pick" data-kind="size" data-v="' + s + '" aria-pressed="' + (sel.size === s) + '">' + s + '</button>';
-        }).join('') + '</div><p class="pre-note" id="pre-note"' + (PREORDER[sel.size] ? '' : ' hidden') + '>La talla XL es pre orden: se confecciona después de confirmar tu pago.</p></div>' +
+        }).join('') + '</div>' + (p.kids ? '<details class="kids"' + (isKid(sel.size) ? ' open' : '') + '><summary>¿Deseas este diseño para una niña?</summary><div class="kids-in"><span class="opt-label">Talla niña <em>· pre orden</em></span><div class="opts sizes" id="opts-kids">' + p.kids.map(function (k) {
+          var v = 'Niña ' + k;
+          return '<button class="opt" type="button" data-act="pick" data-kind="size" data-v="' + v + '" aria-pressed="' + (sel.size === v) + '" aria-label="Talla niña ' + k + '">' + k + '</button>';
+        }).join('') + '</div></div></details>' : '') + '<p class="pre-note" id="pre-note"' + (isPre(sel.size) ? '' : ' hidden') + '>' + preMsg(sel.size) + '</p></div>' +
         '<div><button class="btn block" type="button" data-act="add" data-id="' + p.id + '">Añadir al carrito</button><p class="nota-bordado">Todos los bordados son aleatorios.</p>' + (bfOn(p) ? '<p class="nota-bordado">' + (p.bfColor ? 'Tono ' + p.bfColor.toLowerCase() + ' en Black Friday: no tiene cambio.' : 'Prenda de Black Friday: no tiene cambio.') + '</p>' : '') + '<p class="msg" id="pdp-msg" role="alert"></p><div class="added" id="added" role="status" hidden></div></div>' +
         '<details class="guide"><summary>Guía de tallas</summary><div class="guide-body"><table><thead><tr><th>Talla</th><th>Busto</th><th>Cintura</th><th>Cadera</th></tr></thead><tbody>' +
           '<tr><td>XS</td><td>82 cm</td><td>62 cm</td><td>88 cm</td></tr><tr><td>S</td><td>86 cm</td><td>66 cm</td><td>92 cm</td></tr>' +
@@ -1176,8 +1240,8 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
       var pid = location.hash.slice(10), kind = t.getAttribute('data-kind');
       var sel = state.sel[pid] || (state.sel[pid] = { color: '', size: '' });
       sel[kind] = t.getAttribute('data-v');
-      t.parentNode.querySelectorAll('.opt').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
-      if (kind === 'size') { var pn = document.getElementById('pre-note'); if (pn) pn.hidden = !PREORDER[sel.size]; }
+      document.querySelectorAll('.pdp-info [data-act="pick"][data-kind="' + kind + '"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); });
+      if (kind === 'size') { var pn = document.getElementById('pre-note'); if (pn) { pn.hidden = !isPre(sel.size); pn.textContent = preMsg(sel.size); } }
       if (kind === 'size' || kind === 'opt' || kind === 'color') { var pe = document.getElementById('pdp-price'), pp = byId(pid); if (pe && pp) pe.innerHTML = priceHTML(pp, sel.size, sel.opt, false, sel.color); }
       var m = document.getElementById('pdp-msg'); if (m) m.textContent = '';
     }
@@ -1185,6 +1249,8 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
       var s = state.sel[id] || {}, msg = document.getElementById('pdp-msg');
       if (!s.color || !s.size) { msg.textContent = !s.color && !s.size ? 'Elige un color y una talla.' : (!s.color ? 'Elige un color.' : 'Elige una talla.'); return; }
       msg.textContent = ''; addToCart(id, s.color, s.size, true, s.opt); showAdded();
+      var ab = document.querySelector('.pdp-info [data-act="add"]');
+      if (ab) { clearTimeout(ab._t); ab.classList.remove('done'); void ab.offsetWidth; ab.classList.add('done'); ab.textContent = 'Añadido ✓'; ab._t = setTimeout(function () { ab.classList.remove('done'); ab.textContent = 'Añadir al carrito'; }, 1800); }
     }
     else if (act === 'quick-add') {
       var p = byId(id); addToCart(id, p.colors[0], state.lookSize[id] || (p.sizes[1] || p.sizes[0]));
@@ -1255,9 +1321,9 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
   (function () {
     var sheet = document.getElementById('qsheet'), scrim = document.getElementById('qs-scrim'), q = null, lastBtn = null;
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-    function group(label, kind, list, cur) {
-      return '<div class="qs-g"><span class="opt-label">' + label + '</span><div class="opts">' + list.map(function (v) {
-        return '<button class="opt" type="button" data-qk="' + kind + '" data-v="' + esc(v) + '" aria-pressed="' + (cur === v) + '">' + esc(v) + '</button>';
+    function group(label, kind, list, cur, show) {
+      return '<div class="qs-g"><span class="opt-label">' + label + '</span><div class="opts">' + list.map(function (v, i) {
+        return '<button class="opt" type="button" data-qk="' + kind + '" data-v="' + esc(v) + '" aria-pressed="' + (cur === v) + '">' + esc(show ? show[i] : v) + '</button>';
       }).join('') + '</div></div>';
     }
     function draw() {
@@ -1268,7 +1334,8 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
         (p.options ? group('Opción', 'opt', p.options.map(function (o) { return o.name; }), q.opt) : '') +
         (p.colors.length > 1 ? group('Color', 'color', p.colors, q.color) : '<div class="qs-g"><span class="opt-label">Color</span><p style="margin:0">' + esc(p.colors[0]) + '</p></div>') +
         group('Talla', 'size', p.sizes, q.size) +
-        '<p class="qs-msg" id="qs-msg" role="status">' + (PREORDER[q.size] ? 'La talla XL es pre orden: se confecciona después de confirmar tu pago.' : '') + '</p>' +
+        (p.kids ? '<div class="kids' + (q.kids ? ' on' : '') + '"><button class="kids-sum" type="button" data-qkids aria-expanded="' + !!q.kids + '">¿Deseas este diseño para una niña?</button>' + (q.kids ? group('Talla niña <em class="kids-em">· pre orden</em>', 'size', p.kids.map(function (k) { return 'Niña ' + k; }), q.size, p.kids) : '') + '</div>' : '') +
+        '<p class="qs-msg" id="qs-msg" role="status">' + (isPre(q.size) ? preMsg(q.size) : '') + '</p>' +
         '<button class="btn block qs-add" type="button" data-qgo>AÑADIR A LA BOLSA</button>';
     }
     function open(pid, btn) {
@@ -1286,6 +1353,7 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
       if (b) { e.preventDefault(); open(b.getAttribute('data-qadd'), b); return; }
       if (!q) return;
       if (t.closest('[data-qx]') || t === scrim) { close(); return; }
+      if (t.closest('[data-qkids]')) { q.kids = !q.kids; if (!q.kids && isKid(q.size)) q.size = ''; draw(); return; }
       var o = t.closest('[data-qk]');
       if (o) { q[o.getAttribute('data-qk')] = o.getAttribute('data-v'); draw(); return; }
       if (t.closest('[data-qgo]')) {
@@ -1294,7 +1362,7 @@ h2.tt { display: grid; justify-items: center; text-align: center; font-family: v
         if (!q.size) { msg.textContent = 'Elige una talla.'; return; }
         addToCart(q.pid, q.color, q.size, true, q.opt);
         var go = sheet.querySelector('.qs-add'); go.textContent = 'AÑADIDO ✓'; go.classList.add('done');
-        setTimeout(close, 900);
+        setTimeout(close, 1500);
       }
     });
     document.addEventListener('keydown', function (e) { if (q && e.key === 'Escape') close(); });
